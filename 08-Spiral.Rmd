@@ -343,9 +343,7 @@ This framework guides therapeutic strategies. Anti-arrhythmic drugs often work b
 
 ## Sensitive Dependence and the Seeds of Chaos
 
-While two-dimensional continuous systems cannot exhibit chaos, they can display **sensitive dependence on initial conditions** near certain structures. Consider trajectories near a saddle point nearby trajectories diverge exponentially along the unstable manifold while converging along the stable manifold. This creates effective unpredictability: small measurement errors in initial conditions lead to large differences in subsequent behavior.
-
-The **Lyapunov exponent** quantifies this sensitivity, measuring the average exponential rate of trajectory separation:
+While two-dimensional continuous systems cannot exhibit chaos, they can display **sensitive dependence on initial conditions** near certain structures. Consider trajectories near a saddle point nearby trajectories diverge exponentially along the unstable manifold while converging along the stable manifold. This creates effective unpredictability: small measurement errors in initial conditions lead to large differences in subsequent behavior. The **Lyapunov exponent** quantifies this sensitivity, measuring the average exponential rate of trajectory separation:
 
 $$\lambda = \lim_{t \to \infty} \frac{1}{t} \ln \frac{|\delta(t)|}{|\delta(0)|}$$
 
@@ -441,13 +439,9 @@ ggplot(separation_df, aes(x = time, y = log(separation))) +
 
 The logarithmic plot of trajectory separation reveals exponential divergence near the unstable fixed point. The slope of this plot estimates the local Lyapunov exponent, quantifying sensitivity to initial conditions. However, this sensitivity remains localized—trajectories eventually spiral toward the limit cycle where convergence dominates.
 
-This demonstrates a crucial distinction between local sensitivity and global chaos. Two-dimensional systems can exhibit transient sensitivity near saddle points or unstable cycles, but bounded trajectories ultimately converge to attractors where sensitivity vanishes. True chaos requires sustained sensitivity, impossible in two dimensions.
+This demonstrates a crucial distinction between local sensitivity and global chaos. Two-dimensional systems can exhibit transient sensitivity near saddle points or unstable cycles, but bounded trajectories ultimately converge to attractors where sensitivity vanishes. True chaos requires sustained sensitivity, impossible in two dimensions. As we approach the limits of two-dimensional dynamics, we encounter phenomena hinting at higher-dimensional complexity. **Homoclinic orbits**—trajectories that leave and return to the same saddle point—create intricate phase space structures. When parameters vary, these orbits can undergo homoclinic bifurcations, spawning complex dynamics including saddle-node bifurcations of periodic orbits and the sudden appearance or disappearance of limit cycles.
 
-As we approach the limits of two-dimensional dynamics, we encounter phenomena hinting at higher-dimensional complexity. **Homoclinic orbits**—trajectories that leave and return to the same saddle point—create intricate phase space structures. When parameters vary, these orbits can undergo homoclinic bifurcations, spawning complex dynamics including saddle-node bifurcations of periodic orbits and the sudden appearance or disappearance of limit cycles.
-
-Systems exhibiting homoclinic tangencies (where stable and unstable manifolds touch tangentially) display particularly rich behavior. Small parameter changes can create infinite cascades of period-doubling bifurcations—each periodic orbit splitting into two as parameters vary. While individual systems remain non-chaotic, the bifurcation sequence converges to what would be a chaotic attractor in the three-dimensional version of the system.
-
-These structures provide crucial preparation for understanding chaos in higher dimensions. The geometric concepts—stable and unstable manifolds, homoclinic connections, bifurcation cascades—extend directly to three-dimensional systems where they generate strange attractors and sustained chaotic dynamics.
+Systems exhibiting homoclinic tangencies (where stable and unstable manifolds touch tangentially) display particularly rich behavior. Small parameter changes can create infinite cascades of period-doubling bifurcations—each periodic orbit splitting into two as parameters vary. While individual systems remain non-chaotic, the bifurcation sequence converges to what would be a chaotic attractor in the three-dimensional version of the system.These structures provide crucial preparation for understanding chaos in higher dimensions. The geometric concepts—stable and unstable manifolds, homoclinic connections, bifurcation cascades—extend directly to three-dimensional systems where they generate strange attractors and sustained chaotic dynamics.
 
 ## Beyond Two Dimensions
 
