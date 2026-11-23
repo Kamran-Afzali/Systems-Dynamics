@@ -70,15 +70,9 @@ ggplot(traj_df, aes(time, M, color = id)) +
 
 ## Limit Cycles as Self‑Maintaining Symptom Rhythms
 
-Many mental health conditions show **self‑sustained symptom rhythms**: circadian mood oscillations in bipolar disorder, binge–restrict cycles in eating disorders, or repeated avoidance–relief cycles in anxiety. These are not neutral oscillations; they persist with characteristic amplitude and period despite disturbances.
+Many mental health conditions show **self‑sustained symptom rhythms**: mood swings in bipolar disorder, binge–restrict cycles in eating disorders, or repeated avoidance–relief cycles in anxiety. These are not neutral oscillations; they persist with characteristic amplitude and period despite disturbances.
 
-In dynamical‑systems terms, these are modeled as **limit cycles**: isolated closed orbits that are attracting. Nearby trajectories are drawn to the cycle; perturbations fade, and the system returns to its symptomatic rhythm.[^08b-spiral_example-1][^08b-spiral_example-2]
-
-[^08b-spiral_example-1]: <https://www.collimator.ai/tutorials/finding-limit-cycles>
-
-[^08b-spiral_example-2]: <https://www2.math.su.se/reports/2006/5/2006-5.pdf>
-
-Let $X(t)$ represent an aggregate “symptom activation” (e.g., avoidance behavior), and $R(t)$ a slower “regulatory resource” (e.g., coping capacity):
+In dynamical‑systems terms, these are modeled as **limit cycles**: isolated closed orbits that are attracting. Nearby trajectories are drawn to the cycle; perturbations fade, and the system returns to its symptomatic rhythm. Let $X(t)$ represent an aggregate “symptom activation” (e.g., avoidance behavior), and $R(t)$ a slower “regulatory resource” (e.g., coping capacity):
 
 $$
 \dot{X} = X - \frac{X^3}{3} - R + u,
@@ -88,11 +82,7 @@ $$
 \dot{R} = \frac{1}{\tau}(X + a - bR),
 $$
 
-adapted from FitzHugh–Nagumo.[^08b-spiral_example-3][^08b-spiral_example-4]
-
-[^08b-spiral_example-3]: <https://www2.math.su.se/reports/2006/5/2006-5.pdf>
-
-[^08b-spiral_example-4]: <https://en.wikipedia.org/wiki/Bonhoeffer-van_der_Pol_model>
+adapted from FitzHugh–Nagumo.
 
 -   For some parameters, the system has a stable fixed point (symptoms damp out).
 -   For others, it has a stable limit cycle: symptom spikes and partial recoveries repeat autonomously, reminiscent of recurrent compulsive behaviors or cyclical mood disorders.
@@ -119,34 +109,24 @@ out <- as.data.frame(ode(y = y0, times = times,
 ggplot(out, aes(x = X, y = R)) +
   geom_path(color = "darkred") +
   coord_equal() +
-  labs(title = "Symptom–Regulation Limit Cycle",
+  labs(title = "Symptom Regulation Limit Cycle",
        x = "Symptom activation X", y = "Regulation R") +
   theme_minimal()
 
 ggplot(out, aes(x = time, y = X)) +
   geom_line(color = "darkred") +
-  labs(title = "Self‑Sustained Symptom Oscillations",
+  labs(title = "Self Sustained Symptom Oscillations",
        x = "Time", y = "X(t)") +
   theme_minimal()
 ```
 
-This toy system can represent a person whose symptoms repeatedly flare (large $X$) and then subside as regulatory resources slowly catch up, only to cycle again—an endogenous rhythm rather than a purely stimulus‑driven response.[^08b-spiral_example-5][^08b-spiral_example-6]
-
-[^08b-spiral_example-5]: <https://www.uwa.edu.au/news/article/2024/july/mathematical-modelling-tackles-mental-health-issues>
-
-[^08b-spiral_example-6]: <https://jnnp.bmj.com/content/87/1/53>
+This toy system can represent a person whose symptoms repeatedly flare (large $X$) and then subside as regulatory resources slowly catch up, only to cycle again—an endogenous rhythm rather than a purely stimulus‑driven response.
 
 ## Floquet Theory and Stability of Treatment Routines
 
 Therapeutic interventions (e.g., weekly CBT sessions, medication cycles, sleep hygiene routines) often aim to stabilize a **healthy periodic pattern**: regular sleep–wake cycles, exercise schedules, social contact rhythms. Even if a person’s symptom dynamics have an underlying oscillation, the question is whether that rhythm is robust or fragile to perturbations (e.g., stressors, missed sessions).
 
-If we model such a healthy routine as a periodic orbit $x_0(t)$ of period $T$, **Floquet theory** tells us how small deviations evolve. Let $\delta(t)$ be a small perturbation. Linearizing gives:[^08b-spiral_example-7][^08b-spiral_example-8]
-
-[^08b-spiral_example-7]: <https://personal.math.ubc.ca/~ward/teaching/m605/every2_floquet1.pdf>
-
-[^08b-spiral_example-8]: <https://www.collimator.ai/tutorials/finding-limit-cycles>
-
-$$
+If we model such a healthy routine as a periodic orbit $x_0(t)$ of period $T$, **Floquet theory** tells us how small deviations evolve. Let $\delta(t)$ be a small perturbation. Linearizing gives: $$
 \dot{\delta} = J(x_0(t))\,\delta,
 $$
 
@@ -280,27 +260,13 @@ plot(times_short, delta_t / delta0,
 abline(h = 1, lty = 2, col = "gray50")
 ```
 
-If `floquet_multiplier < 1`, small deviations from the treatment rhythm shrink each cycle: attending therapy late one week doesn’t derail the long‑term routine. If it is \> 1, the same routine is unstable and may require redesign.[^08b-spiral_example-9][^08b-spiral_example-10]
-
-[^08b-spiral_example-9]: <https://www.collimator.ai/tutorials/finding-limit-cycles>
-
-[^08b-spiral_example-10]: <https://personal.math.ubc.ca/~ward/teaching/m605/every2_floquet1.pdf>
+If `floquet_multiplier < 1`, small deviations from the treatment rhythm shrink each cycle: attending therapy late one week doesn’t derail the long‑term routine. If it is \> 1, the same routine is unstable and may require redesign.
 
 ## Hopf Bifurcations and Onset of Recurrent Symptoms
 
-In mental health, a person can shift from a relatively **steady baseline** (e.g., remitted depression) to **recurrent episodes** as parameters change: increased stress load, reduced social support, or altered neurobiology (e.g., serotonin or dopamine function).[^08b-spiral_example-11][^08b-spiral_example-12]
+In mental health, a person can shift from a relatively **steady baseline** (e.g., remitted depression) to **recurrent episodes** as parameters change: increased stress load, reduced social support, or altered neurobiology (e.g., serotonin or dopamine function).
 
-[^08b-spiral_example-11]: <https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response>
-
-[^08b-spiral_example-12]: <https://jnnp.bmj.com/content/87/1/53>
-
-In a 2D system, a common mechanism for such transitions is the **Hopf bifurcation**. A stable fixed point loses stability when a pair of complex conjugate eigenvalues crosses the imaginary axis, leading to the birth of a limit cycle.[^08b-spiral_example-13][^08b-spiral_example-14]
-
-[^08b-spiral_example-13]: <https://en.wikipedia.org/wiki/Bonhoeffer-van_der_Pol_model>
-
-[^08b-spiral_example-14]: <https://iosrjournals.org/iosr-jm/papers/Vol14-issue4/Version-1/J1404016772.pdf>
-
-Take again the symptom system
+In a 2D system, a common mechanism for such transitions is the **Hopf bifurcation**. A stable fixed point loses stability when a pair of complex conjugate eigenvalues crosses the imaginary axis, leading to the birth of a limit cycle. Take again the symptom system
 
 $$
 \dot{X} = X - \frac{X^3}{3} - R + u,
@@ -350,19 +316,19 @@ ggplot(bif_df, aes(x = u, y = amplitude)) +
   theme_minimal()
 ```
 
-The plot shows a regime where amplitude is near zero (stable baseline) and a regime where amplitude is positive (recurrent episodes). A smooth onset of oscillation as $u$ crosses a threshold is analogous to a supercritical Hopf bifurcation: a “soft” transition from remission to recurrent episodes.[^08b-spiral_example-15][^08b-spiral_example-16]
+The plot shows a regime where amplitude is near zero (stable baseline) and a regime where amplitude is positive (recurrent episodes). A smooth onset of oscillation as $u$ crosses a threshold is analogous to a supercritical Hopf bifurcation: a “soft” transition from remission to recurrent episodes.[^08b-spiral_example-1][^08b-spiral_example-2]
 
-[^08b-spiral_example-15]: <https://iosrjournals.org/iosr-jm/papers/Vol14-issue4/Version-1/J1404016772.pdf>
+[^08b-spiral_example-1]: <https://iosrjournals.org/iosr-jm/papers/Vol14-issue4/Version-1/J1404016772.pdf>
 
-[^08b-spiral_example-16]: <https://en.wikipedia.org/wiki/Bonhoeffer-van_der_Pol_model>
+[^08b-spiral_example-2]: <https://en.wikipedia.org/wiki/Bonhoeffer-van_der_Pol_model>
 
 ## Multiple Time Scales and Relaxation Oscillations in Burnout
 
-Burnout and crisis in mental health often involve **slow accumulation** of stress and fatigue, followed by **rapid breakdown** (e.g., sudden crash, hospitalization), then gradual recovery. This pattern is naturally modeled by **relaxation oscillations** in slow–fast systems.[^08b-spiral_example-17][^08b-spiral_example-18]
+Burnout and crisis in mental health often involve **slow accumulation** of stress and fatigue, followed by **rapid breakdown** (e.g., sudden crash, hospitalization), then gradual recovery. This pattern is naturally modeled by **relaxation oscillations** in slow–fast systems.[^08b-spiral_example-3][^08b-spiral_example-4]
 
-[^08b-spiral_example-17]: <https://www2.math.su.se/reports/2006/5/2006-5.pdf>
+[^08b-spiral_example-3]: <https://www2.math.su.se/reports/2006/5/2006-5.pdf>
 
-[^08b-spiral_example-18]: <https://en.wikipedia.org/wiki/Bonhoeffer-van_der_Pol_model>
+[^08b-spiral_example-4]: <https://en.wikipedia.org/wiki/Bonhoeffer-van_der_Pol_model>
 
 Let:
 
@@ -422,17 +388,17 @@ ggplot(out, aes(x = E, y = B)) +
   theme_minimal()
 ```
 
-You should see slow drifts and sharp transitions—an abstract analogue of slow buildup to burnout, followed by a rapid crash and then slow recovery.[^08b-spiral_example-19]
+You should see slow drifts and sharp transitions—an abstract analogue of slow buildup to burnout, followed by a rapid crash and then slow recovery.[^08b-spiral_example-5]
 
-[^08b-spiral_example-19]: <https://www.uwa.edu.au/news/article/2024/july/mathematical-modelling-tackles-mental-health-issues>
+[^08b-spiral_example-5]: <https://www.uwa.edu.au/news/article/2024/july/mathematical-modelling-tackles-mental-health-issues>
 
 ## Disease States as Dynamical Regime Shifts in Mental Health
 
-Mental health “disease states” (e.g., major depressive episode, panic disorder) can be conceptualized as **regime shifts** in an underlying dynamical system: moving from one attractor (healthy equilibrium or mild fluctuations) to another (deep depressive basin, high‑arousal anxiety attractor).[^08b-spiral_example-20][^08b-spiral_example-21]
+Mental health “disease states” (e.g., major depressive episode, panic disorder) can be conceptualized as **regime shifts** in an underlying dynamical system: moving from one attractor (healthy equilibrium or mild fluctuations) to another (deep depressive basin, high‑arousal anxiety attractor).[^08b-spiral_example-6][^08b-spiral_example-7]
 
-[^08b-spiral_example-20]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-6]: <https://jnnp.bmj.com/content/87/1/53>
 
-[^08b-spiral_example-21]: <https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response>
+[^08b-spiral_example-7]: <https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response>
 
 In a 2D model, changing parameters can:
 
@@ -450,9 +416,9 @@ $$
 \dot{R} = \gamma (M - R),
 $$
 
-where $R$ is rumination. The cubic in $M$ allows for multiple equilibria: one with positive mood (healthy), one with negative mood (depressed).[^08b-spiral_example-22]
+where $R$ is rumination. The cubic in $M$ allows for multiple equilibria: one with positive mood (healthy), one with negative mood (depressed).[^08b-spiral_example-8]
 
-[^08b-spiral_example-22]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-8]: <https://jnnp.bmj.com/content/87/1/53>
 
 Parameter $I$ (social support, treatment input) can tilt the system so that the healthy equilibrium is unique and stable, or so that both a healthy and a depressed equilibrium coexist (bistability). Small shocks can then push the system from one basin to another.
 
@@ -492,19 +458,19 @@ ggplot(traj_df, aes(x = M, y = R, group = id)) +
   theme_minimal()
 ```
 
-You will typically see trajectories ending in different regions: a high‑mood attractor and a low‑mood attractor, depending on initial conditions—consistent with the idea of vulnerability to transitions into, and out of, depressive episodes.[^08b-spiral_example-23][^08b-spiral_example-24]
+You will typically see trajectories ending in different regions: a high‑mood attractor and a low‑mood attractor, depending on initial conditions—consistent with the idea of vulnerability to transitions into, and out of, depressive episodes.[^08b-spiral_example-9][^08b-spiral_example-10]
 
-[^08b-spiral_example-23]: <https://onlinelibrary.wiley.com/doi/pdf/10.1002/yd.23319894408>
+[^08b-spiral_example-9]: <https://onlinelibrary.wiley.com/doi/pdf/10.1002/yd.23319894408>
 
-[^08b-spiral_example-24]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-10]: <https://jnnp.bmj.com/content/87/1/53>
 
 ## Sensitive Dependence and “Tipping Points” in Mental Health
 
-Even if 2D continuous systems cannot exhibit sustained chaos, they can have **regions of strong sensitivity** near saddles or separatrices. In mental health, this corresponds to **tipping points** where small differences (e.g., one extra stressor, a slightly different cognitive appraisal) can have large long‑term consequences (relapse vs recovery).[^08b-spiral_example-25][^08b-spiral_example-26]
+Even if 2D continuous systems cannot exhibit sustained chaos, they can have **regions of strong sensitivity** near saddles or separatrices. In mental health, this corresponds to **tipping points** where small differences (e.g., one extra stressor, a slightly different cognitive appraisal) can have large long‑term consequences (relapse vs recovery).[^08b-spiral_example-11][^08b-spiral_example-12]
 
-[^08b-spiral_example-25]: <https://www.st-annes.ox.ac.uk/wp-content/uploads/2025/07/Maths-Psych-MH-Worksheet.pdf>
+[^08b-spiral_example-11]: <https://www.st-annes.ox.ac.uk/wp-content/uploads/2025/07/Maths-Psych-MH-Worksheet.pdf>
 
-[^08b-spiral_example-26]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-12]: <https://jnnp.bmj.com/content/87/1/53>
 
 Near a saddle point, trajectories diverge exponentially along the unstable direction. The largest Lyapunov exponent $\lambda$ near such a point can be approximated from the Jacobian eigenvalues.
 
@@ -553,22 +519,22 @@ ggplot(sep_df, aes(x = time, y = log(sep))) +
   theme_minimal()
 ```
 
-Initially small differences in mood around 0 can lead to trajectories diverging toward very different long‑term states (recovery vs chronic depression), capturing the notion that early, small interventions near a tipping point can have disproportionate impact.[^08b-spiral_example-27][^08b-spiral_example-28]
+Initially small differences in mood around 0 can lead to trajectories diverging toward very different long‑term states (recovery vs chronic depression), capturing the notion that early, small interventions near a tipping point can have disproportionate impact.[^08b-spiral_example-13][^08b-spiral_example-14]
 
-[^08b-spiral_example-27]: <https://www.st-annes.ox.ac.uk/wp-content/uploads/2025/07/Maths-Psych-MH-Worksheet.pdf>
+[^08b-spiral_example-13]: <https://www.st-annes.ox.ac.uk/wp-content/uploads/2025/07/Maths-Psych-MH-Worksheet.pdf>
 
-[^08b-spiral_example-28]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-14]: <https://jnnp.bmj.com/content/87/1/53>
 
 ## The Edge of Chaos and Complexity in Mental Health Trajectories
 
-While 2D continuous systems cannot sustain full‑blown chaos, they can sit close to **bifurcation points** or homoclinic structures where dynamics become very complex: long transients, high sensitivity, and multiple timescales. In mental health, this corresponds to states where individuals are **highly vulnerable**: small changes in environment, treatment adherence, or self‑beliefs might lead to very different paths.[^08b-spiral_example-29][^08b-spiral_example-30]
+While 2D continuous systems cannot sustain full‑blown chaos, they can sit close to **bifurcation points** or homoclinic structures where dynamics become very complex: long transients, high sensitivity, and multiple timescales. In mental health, this corresponds to states where individuals are **highly vulnerable**: small changes in environment, treatment adherence, or self‑beliefs might lead to very different paths.[^08b-spiral_example-15][^08b-spiral_example-16]
 
-[^08b-spiral_example-29]: <https://www.uwa.edu.au/news/article/2024/july/mathematical-modelling-tackles-mental-health-issues>
+[^08b-spiral_example-15]: <https://www.uwa.edu.au/news/article/2024/july/mathematical-modelling-tackles-mental-health-issues>
 
-[^08b-spiral_example-30]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-16]: <https://jnnp.bmj.com/content/87/1/53>
 
-In higher dimensions (adding, e.g., separate cognitive, emotional, and social variables), chaos becomes fully possible, and computational psychiatry increasingly considers such models.[^08b-spiral_example-31]
+In higher dimensions (adding, e.g., separate cognitive, emotional, and social variables), chaos becomes fully possible, and computational psychiatry increasingly considers such models.[^08b-spiral_example-17]
 
-[^08b-spiral_example-31]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-17]: <https://jnnp.bmj.com/content/87/1/53>
 
 A simple 2D system cannot fully capture this, but it can approximate the idea of “edge of stability” where dynamics are slow, sensitive, and structurally rich near bifurcations.
