@@ -264,9 +264,7 @@ If `floquet_multiplier < 1`, small deviations from the treatment rhythm shrink e
 
 ## Hopf Bifurcations and Onset of Recurrent Symptoms
 
-In mental health, a person can shift from a relatively **steady baseline** (e.g., remitted depression) to **recurrent episodes** as parameters change: increased stress load, reduced social support, or altered neurobiology (e.g., serotonin or dopamine function).
-
-In a 2D system, a common mechanism for such transitions is the **Hopf bifurcation**. A stable fixed point loses stability when a pair of complex conjugate eigenvalues crosses the imaginary axis, leading to the birth of a limit cycle. Take again the symptom system
+In mental health, a person can shift from a relatively **steady baseline** (e.g., remitted depression) to **recurrent episodes** as parameters change: increased stress load, reduced social support, or altered neurobiology (e.g. serotonin or dopamine function). In a 2D system, a common mechanism for such transitions is the **Hopf bifurcation**. A stable fixed point loses stability when a pair of complex conjugate eigenvalues crosses the imaginary axis, leading to the birth of a limit cycle. Take again the symptom system
 
 $$
 \dot{X} = X - \frac{X^3}{3} - R + u,
@@ -458,19 +456,15 @@ ggplot(traj_df, aes(x = M, y = R, group = id)) +
   theme_minimal()
 ```
 
-You will typically see trajectories ending in different regions: a high‑mood attractor and a low‑mood attractor, depending on initial conditions—consistent with the idea of vulnerability to transitions into, and out of, depressive episodes.[^08b-spiral_example-9][^08b-spiral_example-10]
-
-[^08b-spiral_example-9]: <https://onlinelibrary.wiley.com/doi/pdf/10.1002/yd.23319894408>
-
-[^08b-spiral_example-10]: <https://jnnp.bmj.com/content/87/1/53>
+Here you see trajectories ending in different regions: a high‑mood attractor and a low‑mood attractor, depending on initial conditions—consistent with the idea of vulnerability to transitions into, and out of, depressive episodes.
 
 ## Sensitive Dependence and “Tipping Points” in Mental Health
 
-Even if 2D continuous systems cannot exhibit sustained chaos, they can have **regions of strong sensitivity** near saddles or separatrices. In mental health, this corresponds to **tipping points** where small differences (e.g., one extra stressor, a slightly different cognitive appraisal) can have large long‑term consequences (relapse vs recovery).[^08b-spiral_example-11][^08b-spiral_example-12]
+Even if 2D continuous systems cannot exhibit sustained chaos, they can have **regions of strong sensitivity** near saddles or separatrices. In mental health, this corresponds to **tipping points** where small differences (e.g., one extra stressor, a slightly different cognitive appraisal) can have large long‑term consequences (relapse vs recovery).[^08b-spiral_example-9][^08b-spiral_example-10]
 
-[^08b-spiral_example-11]: <https://www.st-annes.ox.ac.uk/wp-content/uploads/2025/07/Maths-Psych-MH-Worksheet.pdf>
+[^08b-spiral_example-9]: <https://www.st-annes.ox.ac.uk/wp-content/uploads/2025/07/Maths-Psych-MH-Worksheet.pdf>
 
-[^08b-spiral_example-12]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-10]: <https://jnnp.bmj.com/content/87/1/53>
 
 Near a saddle point, trajectories diverge exponentially along the unstable direction. The largest Lyapunov exponent $\lambda$ near such a point can be approximated from the Jacobian eigenvalues.
 
@@ -519,22 +513,22 @@ ggplot(sep_df, aes(x = time, y = log(sep))) +
   theme_minimal()
 ```
 
-Initially small differences in mood around 0 can lead to trajectories diverging toward very different long‑term states (recovery vs chronic depression), capturing the notion that early, small interventions near a tipping point can have disproportionate impact.[^08b-spiral_example-13][^08b-spiral_example-14]
+Initially small differences in mood around 0 can lead to trajectories diverging toward very different long‑term states (recovery vs chronic depression), capturing the notion that early, small interventions near a tipping point can have disproportionate impact.[^08b-spiral_example-11][^08b-spiral_example-12]
 
-[^08b-spiral_example-13]: <https://www.st-annes.ox.ac.uk/wp-content/uploads/2025/07/Maths-Psych-MH-Worksheet.pdf>
+[^08b-spiral_example-11]: <https://www.st-annes.ox.ac.uk/wp-content/uploads/2025/07/Maths-Psych-MH-Worksheet.pdf>
 
-[^08b-spiral_example-14]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-12]: <https://jnnp.bmj.com/content/87/1/53>
 
 ## The Edge of Chaos and Complexity in Mental Health Trajectories
 
-While 2D continuous systems cannot sustain full‑blown chaos, they can sit close to **bifurcation points** or homoclinic structures where dynamics become very complex: long transients, high sensitivity, and multiple timescales. In mental health, this corresponds to states where individuals are **highly vulnerable**: small changes in environment, treatment adherence, or self‑beliefs might lead to very different paths.[^08b-spiral_example-15][^08b-spiral_example-16]
+While 2D continuous systems cannot sustain full‑blown chaos, they can sit close to **bifurcation points** or homoclinic structures where dynamics become very complex: long transients, high sensitivity, and multiple timescales. In mental health, this corresponds to states where individuals are **highly vulnerable**: small changes in environment, treatment adherence, or self‑beliefs might lead to very different paths.[^08b-spiral_example-13][^08b-spiral_example-14]
 
-[^08b-spiral_example-15]: <https://www.uwa.edu.au/news/article/2024/july/mathematical-modelling-tackles-mental-health-issues>
+[^08b-spiral_example-13]: <https://www.uwa.edu.au/news/article/2024/july/mathematical-modelling-tackles-mental-health-issues>
 
-[^08b-spiral_example-16]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-14]: <https://jnnp.bmj.com/content/87/1/53>
 
-In higher dimensions (adding, e.g., separate cognitive, emotional, and social variables), chaos becomes fully possible, and computational psychiatry increasingly considers such models.[^08b-spiral_example-17]
+In higher dimensions (adding, e.g., separate cognitive, emotional, and social variables), chaos becomes fully possible, and computational psychiatry increasingly considers such models.[^08b-spiral_example-15]
 
-[^08b-spiral_example-17]: <https://jnnp.bmj.com/content/87/1/53>
+[^08b-spiral_example-15]: <https://jnnp.bmj.com/content/87/1/53>
 
 A simple 2D system cannot fully capture this, but it can approximate the idea of “edge of stability” where dynamics are slow, sensitive, and structurally rich near bifurcations.
