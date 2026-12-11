@@ -250,11 +250,11 @@ or lemming cycles.
 
 ## Medical Applications: Infectious Disease with Latency
 
-Infectious disease dynamics provide compelling applications of delay
-differential equations. Most diseases involve a latent period—the time
-between infection and becoming infectious. To model this rigorously
-without violating mass conservation, we must account for the individuals
-currently in the "latent" phase (often denoted $E$).
+Infectious disease dynamics provide another type of applications of
+delayed differential equations. Most diseases involve a latent period
+the time between infection and becoming infectious. To model this
+rigorously without violating mass conservation, we must account for the
+individuals currently in the "latent" phase (often denoted $E$).
 
 A consistent DDE formulation for an SIR model with latency is:
 
