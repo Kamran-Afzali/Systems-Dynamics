@@ -513,7 +513,7 @@ current state alone—we must know where they've been to predict where
 they're going. This requirement transforms both our mathematical tools
 and our conceptual frameworks for understanding complex systems.
 
-The techniques we've explored—characteristic equations for stability
+The techniques we've explored characteristic equations for stability
 analysis, numerical integration respecting delay structures, and
 event-based handling of discontinuities—provide foundations for
 analyzing systems where time matters intrinsically. From disease
