@@ -1,7 +1,6 @@
-
 # When the Past Shapes the Present: Stability in Delay Systems
 
-In the previous post, we introduced delay differential equations as a framework for capturing memory effects in biological and healthcare systems. A system governed by a DDE does not respond instantaneously to its current state — its trajectory is shaped by where it has been, not merely where it is. This post focuses on a single, consequential question: **when does memory destabilize a system?** The answer lives in the characteristic equation of a linearized delay system, a transcendental object whose infinite spectrum encodes everything about how perturbations grow or decay, and how increasing delay can convert a quiet equilibrium into sustained oscillation.
+In the previous chapter, we introduced delay differential equations as a framework for capturing memory effects in biological and healthcare systems. A system governed by a DDE does not respond instantaneously to its current state its trajectory is shaped by where it has been, not merely where it is. This chapter focuses on the following question: **when does memory destabilize a system?** The answer lives in the characteristic equation of a linearized delay system, a transcendental object whose infinite spectrum encodes everything about how perturbations grow or decay, and how increasing delay can convert a quiet equilibrium into sustained oscillation.
 
 ## Linearization and the Characteristic Equation
 
@@ -29,11 +28,9 @@ $$
 \det\!\left(\lambda I - J_0 - J_1 e^{-\lambda\tau}\right) = 0
 $$
 
-This single equation encapsulates the entire stability problem. In the ODE case ($\tau = 0$), it reduces to the familiar polynomial $\det(\lambda I - J_0 - J_1) = 0$. With $\tau > 0$, the presence of $e^{-\lambda\tau}$ makes it **transcendental** — it has infinitely many complex roots. The equilibrium is asymptotically stable if and only if every root satisfies $\text{Re}(\lambda_k) < 0$, a condition that must now be verified over an infinite set.
+This single equation encapsulates the entire stability problem. In the ODE case ($\tau = 0$), it reduces to the familiar polynomial $\det(\lambda I - J_0 - J_1) = 0$. With $\tau > 0$, the presence of $e^{-\lambda\tau}$ makes it **transcendental** it has infinitely many complex roots. The equilibrium is asymptotically stable if and only if every root satisfies $\text{Re}(\lambda_k) < 0$, a condition that must now be verified over an infinite set.
 
 This infinite dimensionality is not merely a technical annoyance. It reflects a genuine physical truth: the system carries information about its entire history, and each mode $e^{\lambda_k t}$ in the solution expansion corresponds to a distinct way the past can resurface in the future.
-
-
 
 ## The Scalar Case: Where Intuition Lives
 
@@ -63,15 +60,11 @@ $$
 
 In the pure delayed feedback case $a = 0$, this simplifies to the form given in the previous post, $\tau_c = \pi/(2b)$. The general formula is more informative: it shows that the critical delay **shrinks** as the feedback strength $b$ increases relative to the decay rate $a$. Systems with strong delayed feedback destabilize at shorter lags. A hospital system that responds aggressively to a capacity signal from two days ago is more prone to oscillation than one with a weaker, faster response.
 
-
-
 ## Stability Switches: The Delay as a Bifurcation Parameter
 
 A distinctive feature of delay systems — one with no analogue in ODEs — is that stability is not a monotone function of $\tau$. As $\tau$ increases from zero, it is entirely possible for a system to transition from stable to unstable, then back to stable, then unstable again. Each transition corresponds to a root of the characteristic equation crossing the imaginary axis. These **stability switches** arise because the exponential $e^{-\lambda\tau}$ is periodic in the imaginary direction: as $\tau$ grows, it rotates characteristic roots around the complex plane in patterns that can carry them across the imaginary axis multiple times.
 
 To track these crossings systematically, one uses the **D-subdivision method** or Rekasius substitution, which convert the transcendental problem into a polynomial one by substituting $e^{-\lambda\tau} = (1 - T\lambda)/(1 + T\lambda)$ for real $T$. The image of the stability boundary in $(\tau, \text{parameter})$ space traces out curves called **stability lobes** or **crossing curves**. Clinical and operational relevance follows directly: if a hospital's feedback delay $\tau$ sits inside a stability lobe, admissions and occupancy converge to steady state; outside the lobe, they oscillate. Small changes in process latency — triage response time, electronic health record update frequency, bed assignment lag — can push the system across a lobe boundary without any change in demand level or capacity.
-
-
 
 ## The Hopf Bifurcation at the Critical Delay
 
@@ -84,8 +77,6 @@ $$
 must be nonzero. For the scalar case, implicit differentiation of the characteristic equation with respect to $\tau$ yields an expression for this speed; verifying that it is positive at $\tau_c$ confirms that the bifurcation is genuine. What emerges from the Hopf bifurcation is a **limit cycle** — a closed orbit in phase space with frequency approximately $\omega$ (the imaginary part of the crossing root) and amplitude growing like $\sqrt{|\tau - \tau_c|}$ near the bifurcation. The delay has not merely destabilized the fixed point; it has replaced it with a new attractor — sustained, periodic oscillation.
 
 This is the mechanism behind a wide class of clinically observed cycles. Cheyne–Stokes respiration, where breathing periodically waxes and wanes in patients with heart failure or brain injury, is governed in part by the delay between arterial $\text{CO}_2$ levels and the brainstem's respiratory control response. The classic Mackey–Glass equation, which models blood cell production regulated by delayed feedback from circulating cell counts, undergoes exactly this Hopf bifurcation as the maturation delay increases — and its oscillations correspond to periodic hematological disorders such as cyclical neutropenia.
-
-
 
 ## Hospital Bed Occupancy: A Healthcare Stability Analysis
 
@@ -283,15 +274,11 @@ print(p2)
 
 The two plots tell a coherent story. The first shows $\text{Re}(\lambda)$ as a continuous function of $\tau$, crossing zero precisely at $\tau_c$ — the moment the dominant root enters the right half-plane and the equilibrium loses stability. The second shows what this means operationally: a hospital with short combined delay (say, one-day processing plus one-day reporting lag) absorbs a 25% census shock and returns to equilibrium within three weeks. The same hospital, with delays extended by longer processing queues and less frequent occupancy reporting, produces occupancy cycles that periodically breach capacity — not because demand changed, but because feedback arrived too late.
 
-
-
 ## What Infinitely Many Roots Mean in Practice
 
 A natural concern is whether the infinitely many roots of the transcendental characteristic equation are all relevant, or whether a finite few dominate. The answer, fortunately, is the latter. For retarded DDEs (where the highest derivative appears without delay), one can show that for any $\sigma \in \mathbb{R}$, only **finitely many roots** satisfy $\text{Re}(\lambda) > \sigma$. The remaining roots — infinitely many — have real parts tending to $-\infty$, meaning their contributions to the solution decay arbitrarily fast. This **spectral gap** ensures that the long-time behavior of a DDE is governed by a finite-dimensional dominant subspace, just as in the ODE case. The infinite dimensionality shapes the function space of initial conditions and the structure of proofs, but it does not complicate numerical prediction once the dominant roots are identified.
 
 This spectral structure also justifies the Hopf bifurcation argument above. At $\tau = \tau_c$, a single conjugate pair $\pm i\omega$ sits on the imaginary axis while all other roots remain in the left half-plane with a finite gap. The center manifold theorem, which extends to functional differential equations, guarantees that near this bifurcation, the dynamics reduce to a two-dimensional system governed by the amplitude and phase of the bifurcating modes. Normal form theory then classifies whether the emerging limit cycle is stable (supercritical Hopf) or unstable (subcritical Hopf), determining whether the oscillations are the new attractor or a separatrix.
-
-
 
 ## Reading Stability Through the Lens of History
 
@@ -300,4 +287,3 @@ The framework developed here offers a way of reading system instability not as a
 This perspective reframes many operational problems. A hospital that rolls out hourly bed-status dashboards instead of end-of-day census reports is not just improving information quality in the abstract — it is reducing $\tau_f$, potentially moving the operating point from the unstable to the stable regime. A drug procurement model that forecasts demand based on last month's dispensing data rather than real-time orders is operating with a large effective $\tau$, and the inventory oscillations it produces are mathematically predictable consequences. The transcendental characteristic equation is the bridge between these operational realities and the quantitative language of dynamical systems.
 
 The next post will extend this stability analysis to systems with **multiple competing delays** — where different feedback pathways operate on different timescales — and examine how the resulting stability lobes in delay-parameter space can be mapped and used for robust system design.
-
